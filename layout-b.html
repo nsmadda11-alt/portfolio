@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noel Madda — Portfolio (Layout B: Résumé-First)</title>
+  <title>Noel Madda — Portfolio (Layout B: Hero &amp; Résumé)</title>
   <style>
     :root {
       --bg: #edf3f7;
@@ -60,102 +60,158 @@
       font-size: 0.85rem;
     }
 
-    main { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
+
+    main { max-width: 1120px; margin: 2rem auto; padding: 0 1.5rem; }
     .hero {
       position: relative;
       isolation: isolate;
       overflow: hidden;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.75fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(285px, 0.78fr);
       gap: clamp(1.5rem, 4vw, 3rem);
       align-items: center;
-      padding: clamp(1.75rem, 5vw, 3.5rem);
-      margin-bottom: 2.25rem;
+      padding: clamp(1.8rem, 5vw, 3.75rem);
+      margin-bottom: 2.4rem;
       color: #fff;
-      background: linear-gradient(125deg, #14213d 5%, #173b59 68%, #005b73 100%);
-      border: 1px solid #31546f;
-      border-radius: 18px;
-      box-shadow: 0 18px 45px rgba(20, 33, 61, 0.15);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(246, 184, 75, 0.22), transparent 25%),
+        linear-gradient(130deg, #101e39 0%, #173b59 57%, #075b69 100%);
+      border: 1px solid #36566f;
+      border-bottom: 5px solid #f2b84b;
+      border-radius: 20px;
+      box-shadow: 0 22px 52px rgba(20, 33, 61, 0.22);
     }
     .hero::after {
-      content: "";
+      content: "→";
       position: absolute;
       z-index: -1;
-      width: 22rem;
-      height: 22rem;
-      right: -8rem;
-      top: -12rem;
-      border-radius: 50%;
-      background: rgba(106, 214, 205, 0.16);
-      filter: blur(2px);
+      right: 38%;
+      bottom: -5.5rem;
+      color: rgba(255, 255, 255, 0.035);
+      font-size: clamp(11rem, 26vw, 19rem);
+      font-weight: 800;
+      line-height: 1;
     }
-    .hero-copy, .hero-approach { position: relative; }
-    .hero-kicker {
-      margin-bottom: 0.9rem;
-      color: #9de2db;
-      font-size: 0.78rem;
-      font-weight: 750;
-      letter-spacing: 0.14em;
+    .hero-copy, .hero-journey { position: relative; }
+    .hero-kicker, .journey-kicker {
+      margin-bottom: 1rem;
+      color: #ffd17a;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
+    .hero-kicker::before {
+      content: "";
+      display: inline-block;
+      width: 1.6rem;
+      height: 2px;
+      margin: 0 0.55rem 0.22rem 0;
+      background: #f2b84b;
+    }
     .hero h1 {
-      max-width: 16ch;
-      margin-bottom: 1rem;
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      max-width: 15ch;
+      margin-bottom: 1.1rem;
+      font-size: clamp(2.55rem, 5.2vw, 4.35rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
     }
     .hero-copy > p:not(.hero-kicker) {
-      max-width: 62ch;
-      margin-bottom: 1.25rem;
+      max-width: 60ch;
+      margin-bottom: 1.35rem;
       color: #e2edf4;
       font-size: 1.08rem;
+      line-height: 1.7;
     }
-    .hero .links-row { margin-top: 1.25rem; margin-bottom: 0; }
+    .hero .links-row { margin-top: 1.4rem; margin-bottom: 0; }
     .hero .btn {
-      border-color: #9de2db;
-      background: transparent;
+      border-color: rgba(255, 255, 255, 0.74);
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
+      transition: transform 160ms ease, background-color 160ms ease;
     }
     .hero .btn-primary {
-      color: #102d44;
-      background: #9de2db;
-      border-color: #9de2db;
-    }
-    .hero .btn:hover { transform: translateY(-1px); opacity: 1; }
-    .hero-approach {
-      padding: 1.35rem;
-      border: 1px solid rgba(226, 237, 244, 0.28);
-      border-radius: 14px;
-      background: rgba(8, 24, 45, 0.3);
-      backdrop-filter: blur(8px);
-    }
-    .hero-approach h2 { margin-bottom: 1rem; font-size: 1rem; color: #fff; }
-    .approach-step {
-      display: grid;
-      grid-template-columns: 2rem 1fr;
-      gap: 0.7rem;
-      align-items: start;
-      padding: 0.8rem 0;
-      border-top: 1px solid rgba(226, 237, 244, 0.18);
-    }
-    .approach-step:first-of-type { border-top: 0; }
-    .approach-number {
-      display: grid;
-      place-items: center;
-      width: 1.8rem;
-      height: 1.8rem;
-      border-radius: 50%;
-      color: #102d44;
-      background: #9de2db;
-      font-size: 0.8rem;
+      color: #15243d;
+      background: #ffd17a;
+      border-color: #ffd17a;
       font-weight: 750;
     }
-    .approach-step strong { display: block; color: #fff; }
-    .approach-step span:last-child { color: #d3e2ec; font-size: 0.88rem; }
-    @media (max-width: 700px) {
+    .hero .btn:hover { transform: translateY(-2px); opacity: 1; }
+    .hero .btn-primary:hover { background: #ffe0a0; }
+    .hero a:focus-visible, nav a:focus-visible {
+      outline: 3px solid #ffd17a;
+      outline-offset: 3px;
+    }
+    .hero-journey {
+      padding: clamp(1.25rem, 3vw, 1.8rem);
+      border: 1px solid rgba(226, 237, 244, 0.28);
+      border-radius: 16px;
+      background: rgba(8, 24, 45, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .journey-kicker { margin-bottom: 0.5rem; font-size: 0.68rem; }
+    .hero-journey h2 {
+      margin-bottom: 1rem;
+      color: #fff;
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      line-height: 1.25;
+    }
+    .journey-steps {
+      position: relative;
+      list-style: none;
+      margin: 1rem 0 1.2rem;
+      padding: 0;
+    }
+    .journey-steps::before {
+      content: "";
+      position: absolute;
+      left: 0.95rem;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      width: 2px;
+      background: linear-gradient(#f2b84b, rgba(242, 184, 75, 0.16));
+    }
+    .journey-steps li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 0.8rem;
+      align-items: start;
+      margin: 0;
+      padding: 0.65rem 0;
+    }
+    .journey-number {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 2px solid #f2b84b;
+      border-radius: 50%;
+      color: #17253d;
+      background: #ffd17a;
+      font-size: 0.73rem;
+      font-weight: 850;
+    }
+    .journey-step-copy strong { display: block; color: #fff; }
+    .journey-step-copy span { display: block; color: #d3e2ec; font-size: 0.85rem; line-height: 1.45; }
+    .journey-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #ffd17a;
+      font-size: 0.9rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .journey-link:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; }
-      .hero h1 { max-width: 19ch; }
+      .hero h1 { max-width: 17ch; }
+      .hero::after { right: -1rem; bottom: 8rem; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 1.5rem; border-radius: 14px; }
+      .hero h1 { font-size: clamp(2.25rem, 12vw, 3.25rem); }
     }
     @media (prefers-reduced-motion: no-preference) {
       .hero { animation: hero-enter 550ms ease-out both; }
@@ -182,7 +238,7 @@
       padding-bottom: 1rem;
       margin-bottom: 1rem;
     }
-    .resume-header h1 { font-size: 1.8rem; }
+    .resume-header h2 { font-size: 1.5rem; }
     .resume-header p { color: var(--muted); }
     .card h3 { font-size: 1.15rem; margin-top: 0.85rem; margin-bottom: 0.35rem; }
     .card p { margin-bottom: 0.75rem; color: #1e293b; }
@@ -271,34 +327,38 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+        <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="hero-kicker">Applied AI · Prototyping · Problem-solving</p>
-        <h1 id="hero-title">Turning complex problems into practical tools.</h1>
+        <p class="hero-kicker">The mission · Practical AI with purpose</p>
+        <h1 id="hero-title">I take on complex problems and turn them into clear prototypes.</h1>
         <p>
-          I’m Noel, an Enterprise AI student at NJIT. I bring curiosity about real-world problems together
-          with hands-on prototyping, data analysis, and clear communication—building toward AI solutions
-          and forward-deployed engineering.
+          I’m Noel, an Enterprise AI student at NJIT building toward AI solutions and forward-deployed engineering.
+          I start with the challenge, learn the workflow, and build focused prototypes—turning an unclear problem
+          into a concrete next step.
         </p>
         <div class="links-row">
-          <a href="#projects" class="btn btn-primary">See the work in action</a>
+          <a href="#projects" class="btn btn-primary">See the work behind the mission</a>
           <a href="https://docs.google.com/document/d/1CLQZ97uIc2Riz2iGMAL0Ryqd2bXcXgJZxAoVB3VTZUg/edit?usp=sharing" class="btn" target="_blank" rel="noopener">Open my résumé</a>
         </div>
       </div>
-      <aside class="hero-approach" aria-label="How I approach a challenge">
-        <h2>How I approach a challenge</h2>
-        <div class="approach-step">
-          <span class="approach-number">01</span>
-          <span><strong>Understand</strong><span>Start with the real question and the people behind it.</span></span>
-        </div>
-        <div class="approach-step">
-          <span class="approach-number">02</span>
-          <span><strong>Build</strong><span>Turn the problem into a focused, testable prototype.</span></span>
-        </div>
-        <div class="approach-step">
-          <span class="approach-number">03</span>
-          <span><strong>Learn</strong><span>Use evidence and feedback to make the next iteration clearer.</span></span>
-        </div>
+      <aside class="hero-journey" aria-labelledby="journey-title">
+        <p class="journey-kicker">The hero’s arc</p>
+        <h2 id="journey-title">Progress starts when you meet the challenge.</h2>
+        <ol class="journey-steps">
+          <li>
+            <span class="journey-number">01</span>
+            <span class="journey-step-copy"><strong>Face the challenge</strong><span>Find the real question behind a workflow.</span></span>
+          </li>
+          <li>
+            <span class="journey-number">02</span>
+            <span class="journey-step-copy"><strong>Take action</strong><span>Research, prototype, and learn from feedback.</span></span>
+          </li>
+          <li>
+            <span class="journey-number">03</span>
+            <span class="journey-step-copy"><strong>Move forward</strong><span>Build toward tools people can put to use.</span></span>
+          </li>
+        </ol>
+        <a href="#projects" class="journey-link">Follow the work <span aria-hidden="true">↓</span></a>
       </aside>
     </section>
 
@@ -307,7 +367,7 @@
       <h2 class="section-title" id="resume-title">The foundation: résumé summary</h2>
       <div class="card">
         <div class="resume-header">
-          <h1>Noel Madda</h1>
+          <h2>Noel Madda</h2>
           <p>B.S. Enterprise AI Student at NJIT · Aspiring AI Solutions &amp; Forward Deployed AI Engineer</p>
           <div class="links-row">
             <a href="https://docs.google.com/document/d/1CLQZ97uIc2Riz2iGMAL0Ryqd2bXcXgJZxAoVB3VTZUg/edit?usp=sharing" class="btn btn-primary" target="_blank" rel="noopener">Open Full Résumé Draft</a>
@@ -354,8 +414,8 @@
     </section>
 
     <!-- Projects Below Résumé -->
-    <section id="projects">
-      <h2 class="section-title">Proof in practice: project case studies</h2>
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Proof of progress: project case studies</h2>
 
       <!-- Case Study 1: Individual T-Shirt Project -->
       <article class="card">
