@@ -5,6 +5,8 @@
 - [Layout A — Project-First](https://nsmadda11-alt.github.io/portfolio/)
 - [Layout B — Résumé-First](https://nsmadda11-alt.github.io/portfolio/layout-b.html) — **chosen layout**
 - [Portfolio repository](https://github.com/nsmadda11-alt/portfolio)
+- [Live Meal-Prep Site](https://nsmadda11-alt.github.io/group-business---meal-prep/version-a.html)
+- [Meal-Prep Group Repository](https://github.com/nsmadda11-alt/group-business---meal-prep)
 
 ## Review 4 — Improve
 
@@ -35,6 +37,7 @@ Do not add guidance to the test session. Record only what the classmate found, t
 - Added a compact Interests section with track, cross country, and geography.
 - Kept the résumé summary, full-résumé action, LinkedIn, GitHub, project links, personal contribution, repository links, and Layout A switch prominently accessible.
 - Added responsive stacking for the Interests cards on narrow screens.
+- Added matching "Live Meal-Prep Site" and "Group Repository" buttons beside each other on both portfolio layouts, and linked both destinations clearly in this README.
 
 ### Retry test plan and results
 
@@ -50,7 +53,7 @@ Do not add guidance to the test session. Record only what the classmate found, t
 ### Link, layout, and claim verification
 
 - [ ] Manually open both live layout links and confirm the Layout A/B switch works in both directions.
-- [ ] Verify the résumé, LinkedIn, GitHub, live product-site, T-shirt repository, SPEC, group repository, and portfolio repository links open the intended current destination.
+- [ ] Verify the résumé, LinkedIn, GitHub, live product-site, T-shirt repository, SPEC, live meal-prep site, meal-prep group repository, and portfolio repository links open the intended current destination.
 - [ ] Confirm each external profile/resume link belongs to Noel Madda and is publicly accessible.
 - [ ] Check Layout B at desktop and mobile widths, including header wrapping, contrast, Interests cards, and section headings.
 - [ ] Confirm the target-role wording is accurate and the career title/role claims match the résumé and Canvas submission.
