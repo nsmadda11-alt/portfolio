@@ -6,12 +6,13 @@
   <title>Noel Madda — Portfolio (Layout B: Résumé-First)</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #1d4ed8;
-      --border: #e2e8f0;
+      --bg: #edf3f7;
+      --surface: #fffdf8;
+      --text: #14213d;
+      --muted: #4b5b70;
+      --accent: #005b73;
+      --accent-light: #dcecef;
+      --border: #bcccd5;
       --badge-done-bg: #dcfce7;
       --badge-done-text: #166534;
       --badge-plan-bg: #fef3c7;
@@ -25,7 +26,7 @@
       line-height: 1.6;
     }
     header {
-      background: var(--surface);
+      background: #14213d;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -41,18 +42,19 @@
       align-items: center;
       gap: 1rem;
     }
-    .brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+    .brand { font-weight: 700; font-size: 1.1rem; color: #ffffff; text-decoration: none; }
     nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
     nav a {
-      color: var(--accent);
+      color: #dcecef;
       text-decoration: none;
       font-weight: 500;
       font-size: 0.95rem;
     }
     nav a:hover { text-decoration: underline; }
     .ab-pill {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      border: 1px solid #ffffff;
+      color: #14213d;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -101,7 +103,7 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn:hover { opacity: 0.9; }
     .detail-box {
-      background: #f8fafc;
+      background: #f1f6f8;
       border-left: 3px solid var(--accent);
       padding: 0.85rem 1rem;
       margin-top: 0.75rem;
@@ -117,6 +119,24 @@
     }
     .done { background: var(--badge-done-bg); color: var(--badge-done-text); }
     .plan { background: var(--badge-plan-bg); color: var(--badge-plan-text); }
+    .interests {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .interest {
+      background: var(--accent-light);
+      border: 1px solid #a9c7cf;
+      border-radius: 8px;
+      padding: 0.75rem;
+      text-align: center;
+      font-weight: 650;
+      color: var(--text);
+    }
+    @media (max-width: 600px) {
+      .interests { grid-template-columns: 1fr; }
+    }
     ul { margin-left: 1.25rem; margin-top: 0.35rem; }
     li { margin-bottom: 0.35rem; }
     footer {
@@ -136,6 +156,7 @@
       <a href="layout-b.html" class="brand">Noel Madda</a>
       <nav aria-label="Primary navigation">
         <a href="#resume-top">Résumé Summary</a>
+        <a href="#interests">Interests</a>
         <a href="#projects">Projects</a>
         <a href="https://docs.google.com/document/d/1CLQZ97uIc2Riz2iGMAL0Ryqd2bXcXgJZxAoVB3VTZUg/edit?usp=sharing" target="_blank" rel="noopener">Full Résumé</a>
         <a href="https://www.linkedin.com/in/noel-madda-b7a0b0450/" target="_blank" rel="noopener">LinkedIn</a>
@@ -181,6 +202,18 @@
           <li><strong>Market Research Intern, Oneglint:</strong> Conducted remote market research on AI applications across photography and sports industries.</li>
           <li><strong>Data Science &amp; Policy Analysis:</strong> Built a Python/GeoPandas analysis on Kaggle evaluating transit proximity and Newark housing prices; authored research on AI data center infrastructure.</li>
         </ul>
+      </div>
+    </section>
+
+    <section id="interests" aria-labelledby="interests-title">
+      <h2 class="section-title" id="interests-title">Interests</h2>
+      <div class="card">
+        <p>Outside of software and AI, I stay active and enjoy learning about people and places.</p>
+        <div class="interests" aria-label="Personal interests">
+          <div class="interest">Track</div>
+          <div class="interest">Cross Country</div>
+          <div class="interest">Geography</div>
+        </div>
       </div>
     </section>
 
